@@ -1,0 +1,1879 @@
+/* =========================================================
+   PREMIUM ROMANTIC 3D WEBSITE
+   STYLE.CSS
+========================================================= */
+
+:root {
+
+    --bg: #080204;
+    --bg2: #120307;
+
+    --red: #ff174f;
+    --red-light: #ff5578;
+    --pink: #ff8da6;
+
+    --gold: #f4c56a;
+
+    --white: #ffffff;
+    --muted: #b9a9ad;
+
+    --glass: rgba(255,255,255,0.045);
+    --border: rgba(255,75,115,0.22);
+
+    --shadow:
+        0 30px 80px rgba(0,0,0,0.65);
+
+    --transition:
+        cubic-bezier(.2,.8,.2,1);
+
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    background:
+        radial-gradient(
+            circle at 50% 10%,
+            rgba(255,0,60,.12),
+            transparent 35%
+        ),
+        var(--bg);
+
+    color: var(--white);
+
+    font-family: "Inter", sans-serif;
+
+    overflow-x: hidden;
+
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050103;
+}
+
+::-webkit-scrollbar-thumb {
+
+    background:
+        linear-gradient(
+            #ff174f,
+            #7d102e
+        );
+
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+#loader {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    background: #050103;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+
+}
+
+
+#loader.hide {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+}
+
+
+.loader-heart {
+
+    font-size: 65px;
+
+    color: var(--red);
+
+    animation:
+        loaderPulse 1.2s infinite;
+
+    text-shadow:
+        0 0 50px rgba(255,23,79,.8);
+
+}
+
+
+#loader h2 {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 35px;
+
+    margin-top: 20px;
+
+}
+
+
+#loader p {
+
+    color: #9d8c90;
+
+    margin-top: 8px;
+
+}
+
+
+.loader-line {
+
+    width: 180px;
+
+    height: 2px;
+
+    background: #271116;
+
+    margin-top: 30px;
+
+    overflow: hidden;
+
+}
+
+
+.loader-line span {
+
+    display: block;
+
+    width: 50%;
+
+    height: 100%;
+
+    background: var(--red);
+
+    animation:
+        loaderLine 1.2s infinite;
+
+}
+
+
+/* =========================================================
+   CANVAS
+========================================================= */
+
+#particles {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    opacity: .7;
+}
+
+
+/* =========================================================
+   BACKGROUND GLOW
+========================================================= */
+
+.background-glow {
+
+    position: fixed;
+
+    width: 600px;
+
+    height: 600px;
+
+    border-radius: 50%;
+
+    filter: blur(130px);
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+
+.glow-one {
+
+    background: rgba(255,0,60,.10);
+
+    top: -250px;
+
+    left: -200px;
+
+}
+
+
+.glow-two {
+
+    background: rgba(255,0,100,.08);
+
+    right: -250px;
+
+    bottom: -250px;
+
+}
+
+
+/* =========================================================
+   FLOATING HEARTS
+========================================================= */
+
+.floating-hearts {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+}
+
+
+.floating-heart {
+
+    position: absolute;
+
+    color: var(--red);
+
+    opacity: .5;
+
+    animation:
+        floatHeart linear forwards;
+
+    filter:
+        drop-shadow(
+            0 0 10px rgba(255,20,80,.5)
+        );
+
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+
+    position: fixed;
+
+    top: 20px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(1100px, calc(100% - 30px));
+
+    height: 65px;
+
+    padding: 0 22px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    z-index: 1000;
+
+    background:
+        rgba(12,3,6,.65);
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:
+        blur(25px);
+
+    -webkit-backdrop-filter:
+        blur(25px);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.4);
+
+}
+
+
+.nav-logo {
+
+    font-weight: 600;
+
+    letter-spacing: .5px;
+
+}
+
+
+.nav-logo span {
+
+    color: var(--red);
+
+    margin-right: 7px;
+
+}
+
+
+.nav-links {
+
+    display: flex;
+
+    gap: 30px;
+
+}
+
+
+.nav-links a {
+
+    color: #c9b9bd;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    transition: .3s ease;
+
+}
+
+
+.nav-links a:hover {
+
+    color: white;
+
+}
+
+
+.music-btn {
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    background:
+        rgba(255,255,255,.05);
+
+    color: white;
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+
+.section {
+
+    position: relative;
+
+    z-index: 2;
+
+    min-height: 100vh;
+
+    padding:
+        140px
+        7%
+        100px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+
+    min-height: 100vh;
+
+    text-align: center;
+
+    align-items: center;
+
+}
+
+
+.hero-content {
+
+    max-width: 900px;
+
+}
+
+
+.small-badge {
+
+    display: inline-block;
+
+    padding:
+        9px
+        17px;
+
+    border:
+        1px solid rgba(255,255,255,.1);
+
+    background:
+        rgba(255,255,255,.035);
+
+    border-radius: 50px;
+
+    color: #d8bfc5;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+}
+
+
+.hero-heart {
+
+    margin:
+        40px
+        auto
+        20px;
+
+    font-size: 75px;
+
+    color: var(--red);
+
+    text-shadow:
+        0 0 50px
+        rgba(255,23,79,.7);
+
+    animation:
+        heartbeat 1.5s infinite;
+
+}
+
+
+.hero h1 {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        clamp(65px, 9vw, 125px);
+
+    font-weight: 500;
+
+    line-height: .85;
+
+    letter-spacing: -4px;
+
+}
+
+
+.hero h1 span {
+
+    color: var(--red);
+
+    font-style: italic;
+
+}
+
+
+.hero h1 em {
+
+    color: #e5d4d7;
+
+    font-weight: 400;
+
+}
+
+
+.hero-subtitle {
+
+    margin-top: 35px;
+
+    font-size: 17px;
+
+    line-height: 1.9;
+
+    color: #bcaeb2;
+
+}
+
+
+.hero-subtitle span {
+
+    color: #8f8085;
+
+}
+
+
+.urdu-line {
+
+    font-family:
+        "Noto Naskh Arabic",
+        serif;
+
+    color: var(--pink);
+
+    margin-top: 20px;
+
+    font-size: 20px;
+
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.premium-btn {
+
+    position: relative;
+
+    margin-top: 35px;
+
+    border: 0;
+
+    padding:
+        16px
+        28px;
+
+    border-radius: 50px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff174f,
+            #9d062c
+        );
+
+    box-shadow:
+        0 15px 40px
+        rgba(255,23,79,.25);
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    letter-spacing: .4px;
+
+    overflow: hidden;
+
+    transition:
+        transform .35s var(--transition),
+        box-shadow .35s ease;
+
+}
+
+
+.premium-btn:hover {
+
+    transform:
+        translateY(-5px)
+        scale(1.03);
+
+    box-shadow:
+        0 20px 60px
+        rgba(255,23,79,.4);
+
+}
+
+
+.premium-btn i {
+
+    margin-left: 10px;
+
+}
+
+
+.outline-btn {
+
+    margin-top: 25px;
+
+    padding:
+        13px
+        23px;
+
+    border-radius: 40px;
+
+    color: #fff;
+
+    border:
+        1px solid rgba(255,70,110,.4);
+
+    background:
+        rgba(255,255,255,.03);
+
+    cursor: pointer;
+
+    transition: .3s ease;
+
+}
+
+
+.outline-btn:hover {
+
+    background:
+        rgba(255,23,79,.15);
+
+}
+
+
+/* =========================================================
+   SCROLL
+========================================================= */
+
+.scroll-indicator {
+
+    position: absolute;
+
+    bottom: 35px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #67575c;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+
+.scroll-line {
+
+    height: 50px;
+
+    width: 1px;
+
+    background:
+        linear-gradient(
+            transparent,
+            var(--red)
+        );
+
+}
+
+
+/* =========================================================
+   HEADINGS
+========================================================= */
+
+.section-heading {
+
+    text-align: center;
+
+    margin-bottom: 60px;
+
+}
+
+
+.section-heading > span {
+
+    color: var(--red-light);
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+}
+
+
+.section-heading h2 {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        clamp(45px, 6vw, 75px);
+
+    font-weight: 500;
+
+    line-height: .95;
+
+    margin-top: 15px;
+
+}
+
+
+.section-heading h2 em {
+
+    display: block;
+
+    color: #d8c9cc;
+
+}
+
+
+.section-heading p {
+
+    margin-top: 18px;
+
+    color: #847479;
+
+}
+
+
+/* =========================================================
+   3D CARD
+========================================================= */
+
+.three-d-card {
+
+    position: relative;
+
+    transform-style: preserve-3d;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.075),
+            rgba(255,255,255,.025)
+        );
+
+    border:
+        1px solid rgba(255,80,120,.18);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.45),
+        inset 0 1px 0 rgba(255,255,255,.04);
+
+    backdrop-filter:
+        blur(25px);
+
+    -webkit-backdrop-filter:
+        blur(25px);
+
+    transition:
+        transform .15s ease;
+
+}
+
+
+.three-d-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent 30%,
+            rgba(255,255,255,.06),
+            transparent 70%
+        );
+
+    transform:
+        translateZ(1px);
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================================
+   FORGIVE
+========================================================= */
+
+.forgive-wrapper {
+
+    display: flex;
+
+    justify-content: center;
+
+}
+
+
+.forgive-card {
+
+    width: min(650px, 100%);
+
+    padding: 60px 45px;
+
+    border-radius: 35px;
+
+    text-align: center;
+
+}
+
+
+.card-glow {
+
+    position: absolute;
+
+    width: 200px;
+
+    height: 200px;
+
+    background:
+        rgba(255,0,70,.13);
+
+    filter: blur(80px);
+
+    top: -100px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+}
+
+
+.card-heart {
+
+    font-size: 45px;
+
+    color: var(--red);
+
+    text-shadow:
+        0 0 30px rgba(255,0,70,.7);
+
+}
+
+
+.forgive-card h3 {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 40px;
+
+    margin-top: 10px;
+
+}
+
+
+.english-text {
+
+    color: #b8aaae;
+
+    line-height: 1.8;
+
+    margin-top: 20px;
+
+}
+
+
+.urdu-text {
+
+    font-family:
+        "Noto Naskh Arabic",
+        serif;
+
+    color: #d9aeba;
+
+    line-height: 2;
+
+    margin-top: 12px;
+
+}
+
+
+.forgive-buttons {
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 30px;
+
+}
+
+
+.yes-btn,
+.no-btn {
+
+    padding:
+        14px
+        24px;
+
+    border-radius: 50px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+}
+
+
+.yes-btn {
+
+    border: none;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff174f,
+            #a0072e
+        );
+
+}
+
+
+.no-btn {
+
+    color: #887a7e;
+
+    background: transparent;
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+}
+
+
+/* =========================================================
+   PROMISE
+========================================================= */
+
+.promise-section {
+
+    align-items: center;
+
+}
+
+
+.promise-card {
+
+    width: min(850px, 100%);
+
+    padding: 70px;
+
+    border-radius: 40px;
+
+    text-align: center;
+
+}
+
+
+.promise-card h2 {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 65px;
+
+    font-weight: 500;
+
+    color: #efc2cb;
+
+}
+
+
+.promise-card h2 span {
+
+    color: var(--red);
+
+}
+
+
+.promise-card > p {
+
+    max-width: 650px;
+
+    margin:
+        25px
+        auto 0;
+
+    color: #aaa0a3;
+
+    line-height: 1.9;
+
+}
+
+
+.card-number {
+
+    color: #64444c;
+
+    letter-spacing: 3px;
+
+}
+
+
+.floating-mini-heart {
+
+    position: absolute;
+
+    top: 25px;
+
+    right: 35px;
+
+    color: var(--red);
+
+    animation:
+        heartbeat 1.4s infinite;
+
+}
+
+
+/* =========================================================
+   REASONS
+========================================================= */
+
+.reasons-grid {
+
+    max-width: 1100px;
+
+    width: 100%;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 18px;
+
+}
+
+
+.reason-card {
+
+    min-height: 170px;
+
+    padding: 28px;
+
+    border-radius: 22px;
+
+}
+
+
+.reason-card > span {
+
+    color: var(--red);
+
+    font-size: 12px;
+
+}
+
+
+.reason-card h3 {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 28px;
+
+    margin-top: 10px;
+
+}
+
+
+.reason-card p {
+
+    color: #a3989b;
+
+    font-size: 13px;
+
+    margin-top: 5px;
+
+}
+
+
+.reason-card small {
+
+    display: block;
+
+    font-family:
+        "Noto Naskh Arabic",
+        serif;
+
+    color: #755d64;
+
+    margin-top: 8px;
+
+}
+
+
+/* =========================================================
+   MEMORIES
+========================================================= */
+
+.memories-grid {
+
+    max-width: 1100px;
+
+    width: 100%;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+
+}
+
+
+.memory-card {
+
+    overflow: hidden;
+
+    border-radius: 25px;
+
+}
+
+
+.memory-image {
+
+    position: relative;
+
+    height: 320px;
+
+    overflow: hidden;
+
+}
+
+
+.memory-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform .8s var(--transition);
+
+}
+
+
+.memory-card:hover .memory-image img {
+
+    transform: scale(1.08);
+
+}
+
+
+.image-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            transparent 45%,
+            rgba(10,1,4,.8)
+        );
+
+}
+
+
+.memory-info {
+
+    padding: 25px;
+
+}
+
+
+.memory-info span {
+
+    color: var(--red-light);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+
+.memory-info h3 {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 29px;
+
+    margin-top: 7px;
+
+}
+
+
+.memory-info p {
+
+    color: #8f8387;
+
+    font-size: 12px;
+
+    margin-top: 8px;
+
+}
+
+
+/* =========================================================
+   LETTER
+========================================================= */
+
+.letter-section {
+
+    align-items: center;
+
+}
+
+
+.letter-card {
+
+    max-width: 850px;
+
+    padding: 60px;
+
+    border-radius: 35px;
+
+}
+
+
+.letter-label {
+
+    color: var(--red-light);
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 16px;
+
+    letter-spacing: 2px;
+
+}
+
+
+.letter-card h2 {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 55px;
+
+    color: #efc3cc;
+
+    margin-top: 20px;
+
+}
+
+
+.letter-content {
+
+    color: #a99da0;
+
+    line-height: 1.9;
+
+    font-size: 14px;
+
+}
+
+
+.letter-content p {
+
+    margin-top: 20px;
+
+}
+
+
+.urdu-letter {
+
+    font-family:
+        "Noto Naskh Arabic",
+        serif;
+
+    color: #d8aeb8;
+
+    font-size: 18px;
+
+}
+
+
+.letter-decoration {
+
+    position: absolute;
+
+    right: 35px;
+
+    top: 30px;
+
+    font-size: 35px;
+
+    color: var(--red);
+
+    animation:
+        heartbeat 1.5s infinite;
+
+}
+
+
+/* =========================================================
+   FINAL
+========================================================= */
+
+.final-section {
+
+    min-height: 90vh;
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 80px 20px;
+
+}
+
+
+.final-heart {
+
+    font-size: 80px;
+
+    color: var(--red);
+
+    text-shadow:
+        0 0 70px
+        rgba(255,20,70,.7);
+
+    animation:
+        heartbeat 1.5s infinite;
+
+}
+
+
+.final-section h2 {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    color: #998b8f;
+
+    font-size: 35px;
+
+    margin-top: 25px;
+
+}
+
+
+.final-section h1 {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        clamp(50px, 8vw, 100px);
+
+    font-weight: 500;
+
+    line-height: 1;
+
+    margin-top: 10px;
+
+}
+
+
+.final-section h1 span {
+
+    color: var(--red);
+
+    font-style: italic;
+
+}
+
+
+.final-section > p {
+
+    font-family:
+        "Noto Naskh Arabic",
+        serif;
+
+    color: #c59ba5;
+
+    font-size: 20px;
+
+    margin-top: 25px;
+
+}
+
+
+.signature {
+
+    margin-top: 40px;
+
+    color: #72666a;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 20px;
+
+}
+
+
+.signature strong {
+
+    display: block;
+
+    color: #d7bdc3;
+
+    font-size: 27px;
+
+    margin-top: 8px;
+
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 10000;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(0,0,0,.8);
+
+    backdrop-filter:
+        blur(15px);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: .4s ease;
+
+}
+
+
+.modal.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+}
+
+
+.modal-content {
+
+    width: min(550px, 100%);
+
+    padding: 55px 40px;
+
+    border-radius: 30px;
+
+    text-align: center;
+
+    transform:
+        scale(.8)
+        translateY(30px);
+
+    transition: .5s var(--transition);
+
+}
+
+
+.modal.show .modal-content {
+
+    transform:
+        scale(1)
+        translateY(0);
+
+}
+
+
+.modal-heart {
+
+    color: var(--red);
+
+    font-size: 65px;
+
+    animation:
+        heartbeat 1.4s infinite;
+
+}
+
+
+.modal-content h2 {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 50px;
+
+    margin-top: 10px;
+
+}
+
+
+.modal-content p {
+
+    color: #a99da0;
+
+    line-height: 1.8;
+
+    margin-top: 20px;
+
+}
+
+
+.close-modal {
+
+    position: absolute;
+
+    top: 20px;
+
+    right: 25px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #aaa;
+
+    font-size: 35px;
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.12);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.07);
+    }
+
+}
+
+
+@keyframes loaderPulse {
+
+    0%, 100% {
+        transform: scale(1);
+        opacity: .7;
+    }
+
+    50% {
+        transform: scale(1.25);
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes loaderLine {
+
+    0% {
+        transform: translateX(-120%);
+    }
+
+    100% {
+        transform: translateX(220%);
+    }
+
+}
+
+
+@keyframes floatHeart {
+
+    from {
+
+        transform:
+            translateY(110vh)
+            rotate(0deg);
+
+        opacity: 0;
+
+    }
+
+    15% {
+        opacity: .5;
+    }
+
+    to {
+
+        transform:
+            translateY(-20vh)
+            rotate(360deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .navbar {
+
+        height: 58px;
+
+    }
+
+
+    .nav-links {
+
+        display: none;
+
+    }
+
+
+    .hero h1 {
+
+        font-size:
+            clamp(55px, 17vw, 85px);
+
+        letter-spacing: -2px;
+
+    }
+
+
+    .hero-subtitle {
+
+        font-size: 14px;
+
+    }
+
+
+    .section {
+
+        padding:
+            120px
+            18px
+            80px;
+
+    }
+
+
+    .reasons-grid,
+    .memories-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .promise-card,
+    .letter-card {
+
+        padding: 40px 25px;
+
+    }
+
+
+    .promise-card h2 {
+
+        font-size: 50px;
+
+    }
+
+
+    .letter-card h2 {
+
+        font-size: 45px;
+
+    }
+
+
+    .memory-image {
+
+        height: 260px;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .small-badge {
+
+        font-size: 9px;
+
+    }
+
+
+    .hero-heart {
+
+        font-size: 55px;
+
+        margin-top: 35px;
+
+    }
+
+
+    .hero-subtitle {
+
+        line-height: 1.7;
+
+    }
+
+
+    .urdu-line {
+
+        font-size: 17px;
+
+    }
+
+
+    .forgive-card {
+
+        padding: 45px 22px;
+
+    }
+
+
+    .forgive-buttons {
+
+        flex-direction: column;
+
+    }
+
+
+    .yes-btn,
+    .no-btn {
+
+        width: 100%;
+
+    }
+
+
+    .section-heading h2 {
+
+        font-size: 48px;
+
+    }
+
+
+    .reason-card {
+
+        min-height: auto;
+
+    }
+
+}
